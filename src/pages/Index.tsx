@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Benefits } from "@/components/Benefits";
 import { FAQ } from "@/components/FAQ";
 import { ChatBot } from "@/components/ChatBot";
+import { Footer } from "@/components/Footer";
 
 const Index = () => {
   return (
@@ -12,6 +13,7 @@ const Index = () => {
       <Benefits />
       <FAQ />
       <ChatBot />
+      <Footer />
     </div>
   );
 };
