@@ -7,36 +7,36 @@ import {
 
 const faqs = [
   {
-    question: "Co je n8n a jak funguje?",
-    answer: "n8n je open-source platforma pro automatizaci workflow, která umožňuje propojit různé aplikace a služby bez nutnosti programování. Vytváříte vizuální workflow, které automaticky spouští akce na základě různých spouštěčů.",
+    question: "What is n8n and how does it work?",
+    answer: "n8n is an open-source workflow automation platform that allows you to connect different apps and services without programming. You create visual workflows that automatically trigger actions based on various events.",
   },
   {
-    question: "Jak dlouho trvá implementace automatizace?",
-    answer: "Záleží na složitosti vašich procesů. Jednoduché automatizace můžeme mít hotové během týdne, komplexnější projekty zabírají 2-4 týdny. Vždy začínáme konzultací, kde společně určíme rozsah a časový plán.",
+    question: "How long does automation implementation take?",
+    answer: "It depends on the complexity of your processes. Simple automations can be ready within a week, while more complex projects take 2-4 weeks. We always start with a consultation where we determine the scope and timeline together.",
   },
   {
-    question: "Jaké aplikace můžete propojit?",
-    answer: "n8n podporuje stovky integrací - od populárních nástrojů jako Google Workspace, Slack, Notion, přes CRM systémy (HubSpot, Salesforce), e-mailové platformy až po vlastní API. Pokud má aplikace API, můžeme ji propojit.",
+    question: "Which apps can you connect?",
+    answer: "n8n supports hundreds of integrations - from popular tools like Google Workspace, Slack, Notion, to CRM systems (HubSpot, Salesforce), email platforms, and custom APIs. If an app has an API, we can connect it.",
   },
   {
-    question: "Potřebuji technické znalosti pro provoz automatizací?",
-    answer: "Ne, o všechno se postaráme my. Automatizace běží samostatně 24/7 a my je průběžně monitorujeme. V případě potřeby vás proškolíme, jak workflow upravit nebo spustit manuálně.",
+    question: "Do I need technical knowledge to run the automations?",
+    answer: "No, we take care of everything. Automations run independently 24/7 and we continuously monitor them. If needed, we can train you on how to modify or trigger workflows manually.",
   },
   {
-    question: "Co když se něco pokazí?",
-    answer: "Navrhujeme robustní řešení s chybovou logikou a upozorněními. Každé workflow obsahuje error handling a logování. Pokud nastane problém, okamžitě vás upozorníme a zajistíme opravu.",
+    question: "What if something goes wrong?",
+    answer: "We design robust solutions with error handling logic and notifications. Every workflow includes error handling and logging. If a problem occurs, we immediately notify you and ensure a fix.",
   },
   {
-    question: "Jak se počítá cena?",
-    answer: "Cena se odvíjí od složitosti a počtu workflow. Nabízíme konzultaci zdarma, kde společně projdeme vaše potřeby a připravíme cenovou nabídku. Většina projektů se pohybuje v řádech desítek tisíc Kč.",
+    question: "How is pricing calculated?",
+    answer: "Pricing depends on the complexity and number of workflows. We offer a free consultation where we review your needs and prepare a price quote. Most projects range from a few thousand to tens of thousands of dollars.",
   },
   {
-    question: "Můžete mi pomoci i s hostingem n8n?",
-    answer: "Ano, zajistíme komplexní řešení včetně nastavení n8n instance, zabezpečení, zálohování a údržby. Můžeme hostovat na našich serverech nebo pomoci s nastavením na vašich.",
+    question: "Can you help with n8n hosting?",
+    answer: "Yes, we provide complete solutions including n8n instance setup, security, backups, and maintenance. We can host on our servers or help set it up on yours.",
   },
   {
-    question: "Nabízíte také školení?",
-    answer: "Ano, nabízíme jak individuální školení pro váš tým, tak průběžnou podporu. Po implementaci vás naučíme základy práce s n8n, abyste mohli dělat drobné úpravy sami.",
+    question: "Do you offer training?",
+    answer: "Yes, we offer both individual training for your team and ongoing support. After implementation, we teach you the basics of working with n8n so you can make minor adjustments yourself.",
   },
 ];
 
@@ -46,10 +46,10 @@ export const FAQ = () => {
       <div className="container mx-auto max-w-3xl">
         <div className="text-center mb-16 space-y-4">
           <h2 className="text-4xl md:text-5xl font-bold">
-            Často kladené otázky
+            Frequently Asked Questions
           </h2>
           <p className="text-xl text-muted-foreground">
-            Vše, co potřebujete vědět o automatizaci s n8n
+            Everything you need to know about automation with n8n
           </p>
         </div>
 

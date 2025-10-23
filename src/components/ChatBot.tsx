@@ -18,7 +18,7 @@ export const ChatBot = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
-      text: "Ahoj! Jsem váš asistent. Jak vám můžu pomoci s automatizací?",
+      text: "Hi! I'm your automation assistant. How can I help you today?",
       sender: "bot",
       timestamp: new Date(),
     },
@@ -56,14 +56,14 @@ export const ChatBot = () => {
       });
 
       if (!response.ok) {
-        throw new Error("Nepodařilo se odeslat zprávu");
+        throw new Error("Failed to send message");
       }
 
       const data = await response.json();
       
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: data.response || "Omlouvám se, momentálně nejsem schopen odpovědět.",
+        text: data.response || "I'm sorry, I'm currently unable to respond.",
         sender: "bot",
         timestamp: new Date(),
       };
@@ -71,12 +71,12 @@ export const ChatBot = () => {
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
       console.error("Chat error:", error);
-      toast.error("Nepodařilo se odeslat zprávu. Zkuste to prosím později.");
+      toast.error("Failed to send message. Please try again later.");
       
       // Fallback message when webhook is not configured
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: "Děkuji za zprávu! Webhook ještě není nakonfigurován. Nahraďte 'YOUR_N8N_WEBHOOK_URL_HERE' ve file src/components/ChatBot.tsx vaší n8n webhook URL.",
+        text: "Thank you for your message! The webhook is not configured yet. Replace 'YOUR_N8N_WEBHOOK_URL_HERE' in src/components/ChatBot.tsx with your n8n webhook URL.",
         sender: "bot",
         timestamp: new Date(),
       };
@@ -114,7 +114,7 @@ export const ChatBot = () => {
             <div className="flex justify-between items-center">
               <CardTitle className="flex items-center gap-2">
                 <MessageCircle className="h-5 w-5" />
-                Automatizační asistent
+                Automation Assistant
               </CardTitle>
               <Button
                 variant="ghost"
@@ -146,7 +146,7 @@ export const ChatBot = () => {
                     >
                       <p className="text-sm">{message.text}</p>
                       <span className="text-xs opacity-70 mt-1 block">
-                        {message.timestamp.toLocaleTimeString("cs-CZ", {
+                        {message.timestamp.toLocaleTimeString("en-US", {
                           hour: "2-digit",
                           minute: "2-digit",
                         })}
@@ -174,7 +174,7 @@ export const ChatBot = () => {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder="Napište zprávu..."
+                  placeholder="Type your message..."
                   disabled={isLoading}
                   className="flex-1"
                 />
@@ -188,7 +188,7 @@ export const ChatBot = () => {
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground mt-2 text-center">
-                Napojeno na n8n workflow
+                Connected to n8n workflow
               </p>
             </div>
           </CardContent>

@@ -17,39 +17,39 @@ export const Hero = () => {
         <div className="max-w-4xl mx-auto text-center space-y-8 animate-in fade-in duration-1000">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm">
             <Zap className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-foreground">Automatizace pro váš byznys</span>
+            <span className="text-sm font-medium text-foreground">Business Process Automation</span>
           </div>
           
           <h1 className="text-5xl md:text-7xl font-bold bg-gradient-hero bg-clip-text text-transparent leading-tight">
-            Ušetříme vám stovky hodin práce měsíčně
+            Save Hundreds of Hours Every Month
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto">
-            Automatizujeme vaše byznys procesy pomocí n8n. Propojíme vaše aplikace, eliminujeme manuální práci a urychlíme růst.
+            We automate your business processes with n8n. Connect your apps, eliminate manual work, and accelerate growth.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
             <Button variant="hero" size="lg" className="group">
-              Začít automatizovat
+              Start Automating
               <ArrowRight className="group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button variant="outline" size="lg">
-              Zjistit více
+              Learn More
             </Button>
           </div>
           
           <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto pt-12">
             <div>
               <div className="text-4xl font-bold text-primary">98%</div>
-              <div className="text-sm text-muted-foreground">Úspora času</div>
+              <div className="text-sm text-muted-foreground">Time Saved</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-primary">50+</div>
-              <div className="text-sm text-muted-foreground">Spokojených klientů</div>
+              <div className="text-sm text-muted-foreground">Happy Clients</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-primary">24/7</div>
-              <div className="text-sm text-muted-foreground">Běží automaticky</div>
+              <div className="text-sm text-muted-foreground">Running Automatically</div>
             </div>
           </div>
         </div>

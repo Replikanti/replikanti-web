@@ -4,33 +4,33 @@ import { Card, CardContent } from "@/components/ui/card";
 const benefits = [
   {
     icon: Workflow,
-    title: "Komplexní automatizace",
-    description: "Propojíme všechny vaše aplikace a nástroje do jednoho fungujícího systému pomocí n8n.",
+    title: "Complete Automation",
+    description: "We connect all your apps and tools into one seamless system using n8n workflows.",
   },
   {
     icon: Clock,
-    title: "Úspora času",
-    description: "Automatizujeme opakující se úkoly, ať se můžete soustředit na to, co je pro váš byznys důležité.",
+    title: "Time Savings",
+    description: "Automate repetitive tasks so you can focus on what matters most for your business.",
   },
   {
     icon: TrendingUp,
-    title: "Škálovatelnost",
-    description: "Navrhujeme řešení, která rostou s vaším byznysem bez nutnosti měnit celý systém.",
+    title: "Scalability",
+    description: "We design solutions that grow with your business without needing to rebuild the entire system.",
   },
   {
     icon: Shield,
-    title: "Spolehlivost",
-    description: "Vaše procesy běží 24/7 bez chyb a bez lidského faktoru.",
+    title: "Reliability",
+    description: "Your processes run 24/7 without errors and without human intervention.",
   },
   {
     icon: Zap,
-    title: "Rychlá implementace",
-    description: "Od konzultace k fungující automatizaci během týdnů, ne měsíců.",
+    title: "Fast Implementation",
+    description: "From consultation to working automation in weeks, not months.",
   },
   {
     icon: Boxes,
-    title: "Integrace s cokoliv",
-    description: "Podporujeme stovky aplikací - od CRM přes e-mailing až po účetnictví.",
+    title: "Integrate Anything",
+    description: "We support hundreds of apps - from CRM to email marketing to accounting systems.",
   },
 ];
 
@@ -40,10 +40,10 @@ export const Benefits = () => {
       <div className="container mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <h2 className="text-4xl md:text-5xl font-bold">
-            Proč automatizovat s námi?
+            Why Automate With Us?
           </h2>
           <p className="text-xl text-muted-foreground">
-            Specializujeme se na n8n workflow a pomáháme firmám eliminovat manuální práci
+            We specialize in n8n workflows and help businesses eliminate manual work
           </p>
         </div>
 
