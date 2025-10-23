@@ -4,7 +4,7 @@ import heroImage from "@/assets/hero-automation.jpg";
 
 export const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-subtle">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-subtle pt-20">
       <div className="absolute inset-0 opacity-10">
         <img 
           src={heroImage} 
