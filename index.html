@@ -122,12 +122,68 @@
             top: 20px;
             right: 20px;
             width: 200px;
+            height: 500px;
             background: rgba(0, 0, 0, 0.9);
             border: 2px solid #00ff00;
             padding: 15px;
             color: #00ff00;
-            max-height: calc(100vh - 40px);
             overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .archive {
+                display: none;
+            }
+
+            .info {
+                width: calc(100vw - 40px);
+                font-size: 10px;
+                padding: 10px;
+                min-width: auto;
+            }
+
+            .generation {
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+
+            .current-project {
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+
+            .stat {
+                font-size: 10px;
+                margin: 2px 0;
+            }
+
+            .description {
+                font-size: 9px;
+                margin-top: 8px;
+                padding-top: 8px;
+            }
+
+            .log {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .info {
+                top: 10px;
+                left: 10px;
+                width: calc(100vw - 20px);
+                padding: 8px;
+                font-size: 9px;
+            }
+
+            .generation {
+                font-size: 18px;
+            }
+
+            .current-project {
+                font-size: 11px;
+            }
         }
 
         .archive-title {
