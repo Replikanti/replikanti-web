@@ -1,24 +1,1332 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Business Process Automation | n8n Workflow Agency</title>
-    <meta name="description" content="We automate your business processes with n8n. Save hundreds of hours every month. Connect your apps and eliminate manual work." />
-    <meta name="author" content="n8n Automation Agency" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Replikanti - Technological Evolution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <meta property="og:title" content="Business Process Automation | n8n Workflow Agency" />
-    <meta property="og:description" content="We automate your business processes with n8n. Save hundreds of hours every month." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+        body {
+            background: #0a0a0a;
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+        }
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-  </head>
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+        .info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #00ffff;
+            font-size: 13px;
+            text-shadow: 0 0 10px #00ffff;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border: 2px solid #00ffff;
+            min-width: 350px;
+            max-width: 400px;
+        }
+
+        .generation {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #00ff00;
+            text-shadow: 0 0 20px #00ff00;
+            text-align: center;
+        }
+
+        .current-project {
+            font-size: 16px;
+            color: #ffff00;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ffff00;
+            padding-bottom: 10px;
+        }
+
+        .stat {
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .value {
+            color: #ffff00;
+        }
+
+        .description {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #00ffff;
+            color: #88ddff;
+            font-size: 11px;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .log {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ff00;
+            padding: 15px;
+            color: #00ff00;
+            font-size: 11px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            margin: 3px 0;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .log-entry.complete {
+            color: #00ffff;
+        }
+
+        .log-entry.new-gen {
+            color: #ffff00;
+            font-weight: bold;
+        }
+
+        .archive {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ff00;
+            padding: 15px;
+            color: #00ff00;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+
+        .archive-title {
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .archive-slot {
+            background: rgba(0, 50, 0, 0.5);
+            border: 1px solid #00ff00;
+            padding: 8px;
+            margin: 5px 0;
+            font-size: 10px;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .archive-slot .gen-label {
+            color: #ffff00;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .archive-slot .pcb-name {
+            color: #00ffff;
+            font-size: 9px;
+            margin-bottom: 3px;
+        }
+
+        .archive-slot canvas {
+            width: 100%;
+            height: 80px;
+            background: #0d2818;
+            border: 1px solid #2d5a3d;
+            margin-top: 5px;
+        }
+
+        .archive::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .archive::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .archive::-webkit-scrollbar-thumb {
+            background: #00ff00;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="info">
+        <div class="generation" id="generation">GEN 1</div>
+        <div class="current-project" id="project">Basic Logic Gates</div>
+        <div class="stat"><span>Replicants:</span><span class="value" id="replicants">0</span></div>
+        <div class="stat"><span>PCBs Built:</span><span class="value" id="pcbs">0</span></div>
+        <div class="stat"><span>Components:</span><span class="value" id="components">0</span></div>
+        <div class="stat"><span>Progress:</span><span class="value" id="progress">0%</span></div>
+        <div class="description" id="description"></div>
+    </div>
+    <div class="archive" id="archive">
+        <div class="archive-title">📁 ARCHIVE</div>
+    </div>
+    <div class="log" id="log"></div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Game state
+        let generation = 1;
+        let totalComponents = 0;
+        let totalPCBs = 0;
+
+        // Arrays
+        const replicants = [];
+        const pcbs = [];
+        const buildProjects = [];
+        const particles = [];
+        const nanobots = [];
+        const archivedPCBs = [];
+        const currentGenPCBs = []; // PCBs completed in current generation
+
+        // Log system
+        function addLog(message, type = 'normal') {
+            const logDiv = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logDiv.appendChild(entry);
+
+            // Keep only last 10 entries
+            while (logDiv.children.length > 10) {
+                logDiv.removeChild(logDiv.firstChild);
+            }
+
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        // Archive system - archives ONE slot per generation
+        function archiveGeneration(gen, genData, pcbs) {
+            const archiveDiv = document.getElementById('archive');
+            const slot = document.createElement('div');
+            slot.className = 'archive-slot';
+
+            const genLabel = document.createElement('div');
+            genLabel.className = 'gen-label';
+            genLabel.textContent = `GEN ${gen}`;
+
+            const pcbName = document.createElement('div');
+            pcbName.className = 'pcb-name';
+            pcbName.textContent = `${genData.name} (${pcbs.length} PCBs)`;
+
+            // Create thumbnail canvas using first PCB as representative
+            const thumbnail = document.createElement('canvas');
+            thumbnail.width = 180;
+            thumbnail.height = 80;
+            const thumbCtx = thumbnail.getContext('2d');
+
+            const pcb = pcbs[0]; // Use first PCB as representative
+
+            if (genData.pcbSize === 'human') {
+                // Special human thumbnail
+                thumbCtx.fillStyle = '#0a0a0a';
+                thumbCtx.fillRect(0, 0, 180, 80);
+
+                // Simple human silhouette
+                thumbCtx.fillStyle = '#00ffff';
+                thumbCtx.shadowBlur = 5;
+                thumbCtx.shadowColor = '#00ffff';
+
+                // Head
+                thumbCtx.beginPath();
+                thumbCtx.arc(90, 25, 10, 0, Math.PI * 2);
+                thumbCtx.fill();
+
+                // Body
+                thumbCtx.fillRect(82, 35, 16, 25);
+
+                // Arms
+                thumbCtx.fillRect(70, 40, 10, 15);
+                thumbCtx.fillRect(100, 40, 10, 15);
+
+                // Legs
+                thumbCtx.fillRect(82, 60, 6, 15);
+                thumbCtx.fillRect(92, 60, 6, 15);
+
+                thumbCtx.shadowBlur = 0;
+            } else {
+                // Regular PCB thumbnail
+                thumbCtx.fillStyle = '#1a4d2e';
+                thumbCtx.fillRect(0, 0, 180, 80);
+
+                // Draw copper traces between components
+                thumbCtx.strokeStyle = '#b87333';
+                thumbCtx.lineWidth = 0.5;
+                for (let i = 0; i < pcb.components.length - 1; i++) {
+                    const comp1 = pcb.components[i];
+                    const comp2 = pcb.components[i + 1];
+                    const scale = 180 / pcb.size.w;
+
+                    const x1 = (comp1.x - pcb.x + pcb.size.w/2) * scale;
+                    const y1 = (comp1.y - pcb.y + pcb.size.h/2) * scale * (80 / pcb.size.h);
+                    const x2 = (comp2.x - pcb.x + pcb.size.w/2) * scale;
+                    const y2 = (comp2.y - pcb.y + pcb.size.h/2) * scale * (80 / pcb.size.h);
+
+                    thumbCtx.beginPath();
+                    thumbCtx.moveTo(x1, y1);
+                    thumbCtx.lineTo(x2, y2);
+                    thumbCtx.stroke();
+                }
+
+                // Draw components as small dots
+                pcb.components.forEach(comp => {
+                    const scale = 180 / pcb.size.w;
+                    const localX = (comp.x - pcb.x + pcb.size.w/2) * scale;
+                    const localY = (comp.y - pcb.y + pcb.size.h/2) * scale * (80 / pcb.size.h);
+
+                    if (comp.type === 'organic') {
+                        thumbCtx.fillStyle = '#00ffaa';
+                        thumbCtx.shadowBlur = 3;
+                        thumbCtx.shadowColor = '#00ffaa';
+                    } else if (comp.type.includes('ic')) {
+                        thumbCtx.fillStyle = '#1a1a1a';
+                    } else {
+                        thumbCtx.fillStyle = '#ffaa00';
+                    }
+
+                    thumbCtx.beginPath();
+                    thumbCtx.arc(localX, localY, comp.type.includes('ic') ? 3 : 2, 0, Math.PI * 2);
+                    thumbCtx.fill();
+                    thumbCtx.shadowBlur = 0;
+                });
+            }
+
+            // Border
+            thumbCtx.strokeStyle = '#00ff00';
+            thumbCtx.lineWidth = 1;
+            thumbCtx.strokeRect(0, 0, 180, 80);
+
+            slot.appendChild(genLabel);
+            slot.appendChild(pcbName);
+            slot.appendChild(thumbnail);
+
+            // Insert at top (newest first)
+            const firstChild = archiveDiv.children[1]; // After title
+            if (firstChild) {
+                archiveDiv.insertBefore(slot, firstChild);
+            } else {
+                archiveDiv.appendChild(slot);
+            }
+
+            // Keep only last 15 in view
+            while (archiveDiv.children.length > 16) {
+                archiveDiv.removeChild(archiveDiv.lastChild);
+            }
+        }
+
+        // Generation data
+        const GENERATIONS = [
+            { gen: 1, name: "Basic Logic Gates", desc: "Building AND, OR, NOT gates from transistors and resistors", components: ["resistor", "transistor", "led"], pcbSize: "small" },
+            { gen: 5, name: "Composite Logic Circuits", desc: "NAND, NOR, XOR gates - combinations of basic gates", components: ["resistor", "transistor", "led", "capacitor"], pcbSize: "small" },
+            { gen: 10, name: "Flip-Flop Circuits", desc: "SR, JK, D flip-flops for storing binary states", components: ["resistor", "transistor", "capacitor", "ic_small"], pcbSize: "medium" },
+            { gen: 15, name: "4-bit Registers", desc: "Parallel registers with D flip-flops for data storage", components: ["ic_small", "capacitor", "resistor"], pcbSize: "medium" },
+            { gen: 20, name: "8-bit Counter", desc: "Binary counter with cascaded JK flip-flops", components: ["ic_small", "ic_medium", "capacitor"], pcbSize: "medium" },
+            { gen: 25, name: "ALU - Arithmetic Logic Unit", desc: "8-bit ALU capable of addition, subtraction and logic operations", components: ["ic_medium", "capacitor", "resistor", "led"], pcbSize: "large" },
+            { gen: 30, name: "64-byte RAM Memory", desc: "Static RAM with address decoder", components: ["ic_medium", "ic_large", "capacitor"], pcbSize: "large" },
+            { gen: 35, name: "8-bit Microprocessor", desc: "Simple processor with registers, ALU and controller", components: ["ic_large", "capacitor", "crystal"], pcbSize: "large" },
+            { gen: 40, name: "16-bit Microprocessor", desc: "More powerful processor with extended instruction set", components: ["ic_large", "ic_large", "capacitor", "crystal"], pcbSize: "large" },
+            { gen: 45, name: "Graphics Coprocessor", desc: "GPU with framebuffer for graphics processing", components: ["ic_large", "ic_large", "capacitor", "resistor"], pcbSize: "large" },
+            { gen: 50, name: "32-bit RISC Processor", desc: "Modern RISC architecture with pipeline", components: ["ic_large", "ic_large", "crystal", "capacitor"], pcbSize: "xlarge" },
+            { gen: 55, name: "Multi-core Processor", desc: "4-core processor with shared cache", components: ["ic_large", "ic_large", "ic_large", "capacitor"], pcbSize: "xlarge" },
+            { gen: 60, name: "Neural Processor NPU", desc: "Specialized chip for neural networks", components: ["ic_large", "ic_large", "capacitor", "led"], pcbSize: "xlarge" },
+            { gen: 65, name: "Tensor Accelerator", desc: "Hardware for AI matrix operations", components: ["ic_large", "ic_large", "ic_large"], pcbSize: "xlarge" },
+            { gen: 70, name: "8-qubit Quantum Processor", desc: "Basic quantum computer with ion traps", components: ["ic_large", "crystal", "led", "capacitor"], pcbSize: "xlarge" },
+            { gen: 75, name: "Neuromorphic Chip", desc: "Chip mimicking human brain - spiking neural network", components: ["ic_large", "ic_large", "ic_large", "led"], pcbSize: "xlarge" },
+            { gen: 80, name: "Bioelectronic Interface", desc: "Bridging electronics with biological systems", components: ["ic_large", "ic_medium", "led", "capacitor"], pcbSize: "xlarge" },
+            { gen: 85, name: "Synthetic Neural Tissue", desc: "Artificial neurons connected with bioelectronics", components: ["ic_large", "ic_large", "led", "organic"], pcbSize: "xlarge" },
+            { gen: 90, name: "Cerebral Cortex - Sensory", desc: "Artificial sensory brain region", components: ["ic_large", "organic", "organic"], pcbSize: "xlarge" },
+            { gen: 95, name: "Complete Nervous System", desc: "Central and peripheral nervous system", components: ["organic", "organic", "organic"], pcbSize: "xlarge" },
+            { gen: 100, name: "HUMAN", desc: "Fully functional replicant - indistinguishable from human", components: ["organic", "organic", "organic"], pcbSize: "human" }
+        ];
+
+        function getCurrentGenData() {
+            for (let i = GENERATIONS.length - 1; i >= 0; i--) {
+                if (generation >= GENERATIONS[i].gen) {
+                    return GENERATIONS[i];
+                }
+            }
+            return GENERATIONS[0];
+        }
+
+        // Particle
+        class Particle {
+            constructor(x, y, color, type = 'spark') {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.vx = (Math.random() - 0.5) * 3;
+                this.vy = (Math.random() - 0.5) * 3 - 2;
+                this.life = 30;
+                this.maxLife = 30;
+                this.size = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.15;
+                this.life--;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.life / this.maxLife;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        // Nanobot - tiny construction bot
+        class Nanobot {
+            constructor(targetX, targetY, component) {
+                this.targetX = targetX;
+                this.targetY = targetY;
+                this.component = component;
+                this.angle = Math.random() * Math.PI * 2;
+                this.radius = 15 + Math.random() * 10;
+                this.speed = 0.08 + Math.random() * 0.05;
+                this.life = 60;
+                this.size = 1.5;
+            }
+
+            update() {
+                this.angle += this.speed;
+                this.x = this.targetX + Math.cos(this.angle) * this.radius;
+                this.y = this.targetY + Math.sin(this.angle) * this.radius;
+                this.life--;
+
+                // Slowly move towards component
+                this.radius *= 0.99;
+            }
+
+            draw() {
+                ctx.fillStyle = '#00ffff';
+                ctx.shadowBlur = 5;
+                ctx.shadowColor = '#00ffff';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // Trail
+                ctx.strokeStyle = 'rgba(0, 255, 255, 0.3)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                const prevX = this.targetX + Math.cos(this.angle - 0.2) * this.radius;
+                const prevY = this.targetY + Math.sin(this.angle - 0.2) * this.radius;
+                ctx.lineTo(prevX, prevY);
+                ctx.stroke();
+            }
+        }
+
+        // Component - komponenta na PCB
+        class Component {
+            constructor(x, y, type, rotation = 0) {
+                this.x = x;
+                this.y = y;
+                this.type = type;
+                this.rotation = rotation;
+                this.built = false;
+                this.buildProgress = 0;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+
+                const alpha = this.built ? 1 : this.buildProgress;
+                ctx.globalAlpha = alpha;
+
+                // Glow effect while building
+                if (!this.built && this.buildProgress > 0) {
+                    const glowPulse = Math.sin(Date.now() * 0.01) * 0.5 + 0.5;
+                    ctx.shadowBlur = 20 * glowPulse;
+                    ctx.shadowColor = '#00ffff';
+                }
+
+                switch(this.type) {
+                    case 'resistor':
+                        // Rezistor s barevnými pruhy
+                        ctx.fillStyle = '#d4a574';
+                        ctx.fillRect(-10, -3, 20, 6);
+
+                        // Nožičky
+                        ctx.strokeStyle = '#888888';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(-10, 0);
+                        ctx.lineTo(-15, 0);
+                        ctx.moveTo(10, 0);
+                        ctx.lineTo(15, 0);
+                        ctx.stroke();
+
+                        // Barevné pruhy
+                        ctx.fillStyle = '#ff0000';
+                        ctx.fillRect(-6, -3, 2, 6);
+                        ctx.fillStyle = '#00ff00';
+                        ctx.fillRect(-2, -3, 2, 6);
+                        ctx.fillStyle = '#0000ff';
+                        ctx.fillRect(2, -3, 2, 6);
+                        break;
+
+                    case 'capacitor':
+                        // Elektrolytický kondenzátor
+                        ctx.fillStyle = '#1a1a2e';
+                        ctx.fillRect(-6, -8, 12, 16);
+
+                        // Stříbrný pruh
+                        ctx.fillStyle = '#cccccc';
+                        ctx.fillRect(-6, -1, 12, 2);
+
+                        // + značka
+                        ctx.fillStyle = '#ff0000';
+                        ctx.font = '8px monospace';
+                        ctx.fillText('+', -3, -10);
+
+                        // Nožičky
+                        ctx.strokeStyle = '#888888';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(-3, 8);
+                        ctx.lineTo(-3, 12);
+                        ctx.moveTo(3, 8);
+                        ctx.lineTo(3, 12);
+                        ctx.stroke();
+                        break;
+
+                    case 'transistor':
+                        // Tranzistor TO-92
+                        ctx.fillStyle = '#1a1a1a';
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 6, 0, Math.PI, true);
+                        ctx.lineTo(-6, 6);
+                        ctx.lineTo(6, 6);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        // Nožičky
+                        ctx.strokeStyle = '#888888';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(-4, 6);
+                        ctx.lineTo(-4, 10);
+                        ctx.moveTo(0, 6);
+                        ctx.lineTo(0, 10);
+                        ctx.moveTo(4, 6);
+                        ctx.lineTo(4, 10);
+                        ctx.stroke();
+                        break;
+
+                    case 'led':
+                        // LED dioda
+                        ctx.fillStyle = this.built ? '#ff0000' : '#660000';
+                        ctx.shadowBlur = this.built ? 10 : 0;
+                        ctx.shadowColor = '#ff0000';
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 4, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+
+                        // Nožičky
+                        ctx.strokeStyle = '#888888';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(-2, 4);
+                        ctx.lineTo(-2, 8);
+                        ctx.moveTo(2, 4);
+                        ctx.lineTo(2, 8);
+                        ctx.stroke();
+                        break;
+
+                    case 'ic_small':
+                        // Malý IC (8-pin DIP)
+                        ctx.fillStyle = '#1a1a1a';
+                        ctx.fillRect(-10, -6, 20, 12);
+
+                        // Nožičky
+                        ctx.fillStyle = '#888888';
+                        for (let i = 0; i < 4; i++) {
+                            ctx.fillRect(-12, -5 + i * 3, 2, 1);
+                            ctx.fillRect(10, -5 + i * 3, 2, 1);
+                        }
+
+                        // Označení
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(-6, -3, 1.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        break;
+
+                    case 'ic_medium':
+                        // Střední IC (16-pin DIP)
+                        ctx.fillStyle = '#1a1a1a';
+                        ctx.fillRect(-12, -10, 24, 20);
+
+                        // Nožičky
+                        ctx.fillStyle = '#888888';
+                        for (let i = 0; i < 8; i++) {
+                            ctx.fillRect(-14, -9 + i * 2.5, 2, 1);
+                            ctx.fillRect(12, -9 + i * 2.5, 2, 1);
+                        }
+
+                        // Označení
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(-8, -6, 2, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#00ff00';
+                        ctx.font = '6px monospace';
+                        ctx.fillText('IC', -4, 2);
+                        break;
+
+                    case 'ic_large':
+                        // Velký čip (QFP)
+                        ctx.fillStyle = '#0a0a0a';
+                        ctx.fillRect(-15, -15, 30, 30);
+
+                        // Nožičky na všech stranách
+                        ctx.fillStyle = '#888888';
+                        for (let i = 0; i < 10; i++) {
+                            // Top
+                            ctx.fillRect(-12 + i * 2.5, -17, 1.5, 2);
+                            // Bottom
+                            ctx.fillRect(-12 + i * 2.5, 15, 1.5, 2);
+                            // Left
+                            ctx.fillRect(-17, -12 + i * 2.5, 2, 1.5);
+                            // Right
+                            ctx.fillRect(15, -12 + i * 2.5, 2, 1.5);
+                        }
+
+                        // Logo/označení
+                        ctx.fillStyle = '#00ffff';
+                        ctx.font = '8px monospace';
+                        ctx.fillText('CPU', -10, 3);
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(-10, -10, 2, 0, Math.PI * 2);
+                        ctx.fill();
+                        break;
+
+                    case 'crystal':
+                        // Krystal oscilátor
+                        ctx.fillStyle = '#c0c0c0';
+                        ctx.fillRect(-8, -4, 16, 8);
+
+                        ctx.strokeStyle = '#808080';
+                        ctx.lineWidth = 1;
+                        ctx.strokeRect(-8, -4, 16, 8);
+
+                        // Nožičky
+                        ctx.fillStyle = '#888888';
+                        ctx.fillRect(-9, -1, 2, 2);
+                        ctx.fillRect(7, -1, 2, 2);
+
+                        ctx.fillStyle = '#000000';
+                        ctx.font = '6px monospace';
+                        ctx.fillText('16MHz', -9, 2);
+                        break;
+
+                    case 'organic':
+                        // Organická/biologická komponenta
+                        const pulse = Math.sin(Date.now() * 0.005) * 0.3 + 0.7;
+
+                        ctx.fillStyle = `rgba(100, 255, 200, ${pulse})`;
+                        ctx.shadowBlur = 15;
+                        ctx.shadowColor = '#00ffaa';
+
+                        // Tvar připomínající buňku
+                        ctx.beginPath();
+                        for (let i = 0; i < 8; i++) {
+                            const angle = (Math.PI * 2 / 8) * i;
+                            const radius = 8 + Math.sin(angle * 3 + Date.now() * 0.003) * 2;
+                            const x = Math.cos(angle) * radius;
+                            const y = Math.sin(angle) * radius;
+                            if (i === 0) ctx.moveTo(x, y);
+                            else ctx.lineTo(x, y);
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+
+                        // Vnitřní struktura
+                        ctx.fillStyle = `rgba(0, 255, 150, ${pulse * 0.5})`;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 4, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.shadowBlur = 0;
+                        break;
+                }
+
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 1;
+                ctx.restore();
+            }
+        }
+
+        // PCB Project
+        class PCBProject {
+            constructor(x, y, genData) {
+                this.x = x;
+                this.y = y;
+                this.genData = genData;
+                this.components = [];
+                this.targetComponents = this.getTargetComponentCount();
+                this.completed = false;
+                this.currentComponent = 0;
+                this.fadeOut = 0; // For removal animation
+
+                // Size based on generation
+                const sizes = {
+                    small: { w: 80, h: 60 },
+                    medium: { w: 120, h: 90 },
+                    large: { w: 160, h: 120 },
+                    xlarge: { w: 200, h: 150 },
+                    human: { w: 100, h: 200 }
+                };
+
+                this.size = sizes[genData.pcbSize] || sizes.medium;
+
+                // Generate component positions
+                this.generateComponents();
+            }
+
+            getTargetComponentCount() {
+                if (this.genData.pcbSize === 'human') return 50;
+                if (this.genData.pcbSize === 'xlarge') return 30;
+                if (this.genData.pcbSize === 'large') return 20;
+                if (this.genData.pcbSize === 'medium') return 12;
+                return 8;
+            }
+
+            generateComponents() {
+                const margin = 20;
+                const componentTypes = this.genData.components;
+
+                for (let i = 0; i < this.targetComponents; i++) {
+                    const type = componentTypes[Math.floor(Math.random() * componentTypes.length)];
+                    const x = this.x - this.size.w/2 + margin + Math.random() * (this.size.w - margin * 2);
+                    const y = this.y - this.size.h/2 + margin + Math.random() * (this.size.h - margin * 2);
+                    const rotation = Math.random() * Math.PI * 2;
+
+                    this.components.push(new Component(x, y, type, rotation));
+                }
+            }
+
+            addComponent() {
+                if (this.currentComponent < this.components.length) {
+                    const comp = this.components[this.currentComponent];
+
+                    // Gradually build component
+                    comp.buildProgress += 0.02;
+
+                    // Spawn nanobots during construction
+                    if (comp.buildProgress < 1 && Math.random() < 0.3) {
+                        for (let i = 0; i < 2; i++) {
+                            nanobots.push(new Nanobot(comp.x, comp.y, comp));
+                        }
+                    }
+
+                    if (comp.buildProgress >= 1) {
+                        comp.buildProgress = 1;
+                        comp.built = true;
+                        this.currentComponent++;
+                        totalComponents++;
+
+                        // Particles when complete
+                        for (let i = 0; i < 8; i++) {
+                            particles.push(new Particle(comp.x, comp.y, '#ffff00'));
+                        }
+
+                        if (this.currentComponent >= this.components.length) {
+                            this.completed = true;
+                            this.onComplete();
+                        }
+                    }
+                }
+            }
+
+            onComplete() {
+                totalPCBs++;
+                addLog(`✓ Completed: ${this.genData.name}`, 'complete');
+
+                // Add to current generation's completed PCBs
+                currentGenPCBs.push(this);
+
+                // Spawn new replicant every few PCBs
+                if (totalPCBs % 3 === 0 && replicants.length < 20) {
+                    const size = Math.min(1 + Math.floor(generation / 20), 3);
+                    replicants.push(new Replicant(this.x, this.y, size));
+                    addLog(`+ New GEN${generation} replicant spawned`, 'new-gen');
+                }
+
+                // Progress generation - need more PCBs to advance
+                const pcbsNeededForNextGen = 10; // Need 10 PCBs to advance to next generation
+                const pcbsInCurrentGen = currentGenPCBs.length;
+
+                if (pcbsInCurrentGen >= pcbsNeededForNextGen) {
+                    // Archive current generation as ONE entry (unless it's Gen 100)
+                    const currentGenData = getCurrentGenData();
+                    if (generation < 100) {
+                        archiveGeneration(generation, currentGenData, currentGenPCBs);
+                    }
+                    currentGenPCBs.length = 0; // Clear array
+
+                    // Move to NEXT generation (increment by 1)
+                    generation++;
+
+                    if (generation <= 100) {
+                        const genData = getCurrentGenData();
+                        addLog(`>>> GENERATION ${generation}: ${genData.name} <<<`, 'new-gen');
+                    }
+
+                    if (generation === 100) {
+                        addLog('🎉 FINAL GENERATION REACHED - CREATING HUMAN 🎉', 'new-gen');
+                    }
+                }
+
+                // Mark for removal after animation delay (but NOT Gen 100!)
+                if (this.genData.gen < 100) {
+                    setTimeout(() => {
+                        this.shouldRemove = true;
+                    }, 2000); // 2 second delay before removal
+                }
+            }
+
+            draw() {
+                // Calculate progress including partial component
+                let progress = this.currentComponent / this.components.length;
+                if (this.currentComponent < this.components.length) {
+                    const currentComp = this.components[this.currentComponent];
+                    progress += (currentComp.buildProgress / this.components.length);
+                }
+
+                // Fade out when completed
+                if (this.completed) {
+                    this.fadeOut += 0.01;
+                    ctx.globalAlpha = Math.max(0, 1 - this.fadeOut);
+                }
+
+                if (this.genData.pcbSize === 'human') {
+                    this.drawHuman(progress);
+                    ctx.globalAlpha = 1;
+                    return;
+                }
+
+                // PCB substrate (green)
+                ctx.fillStyle = this.completed ? '#1a4d2e' : '#0d2818';
+                ctx.fillRect(this.x - this.size.w/2, this.y - this.size.h/2, this.size.w, this.size.h);
+
+                // PCB border
+                ctx.strokeStyle = this.completed ? '#00ff00' : '#2d5a3d';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(this.x - this.size.w/2, this.y - this.size.h/2, this.size.w, this.size.h);
+
+                // Copper traces
+                ctx.strokeStyle = this.completed ? '#b87333' : '#4a3520';
+                ctx.lineWidth = 1;
+                for (let i = 0; i < this.components.length - 1; i++) {
+                    if (this.components[i].built && this.components[i + 1].built) {
+                        ctx.beginPath();
+                        ctx.moveTo(this.components[i].x, this.components[i].y);
+                        ctx.lineTo(this.components[i + 1].x, this.components[i + 1].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Draw components
+                this.components.forEach(comp => comp.draw());
+
+                // Progress bar
+                ctx.fillStyle = '#000';
+                ctx.fillRect(this.x - this.size.w/2, this.y + this.size.h/2 + 10, this.size.w, 8);
+                ctx.fillStyle = progress >= 1 ? '#00ff00' : '#ffff00';
+                ctx.fillRect(this.x - this.size.w/2, this.y + this.size.h/2 + 10, this.size.w * progress, 8);
+
+                // Progress text
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '10px monospace';
+                ctx.fillText(`${Math.floor(progress * 100)}%`, this.x - 15, this.y + this.size.h/2 + 30);
+
+                // Reset alpha
+                ctx.globalAlpha = 1;
+            }
+
+            drawHuman(progress) {
+                // Final human form
+                const scale = 0.8;
+                const baseX = this.x;
+                const baseY = this.y;
+
+                // Special effects when completed
+                if (progress >= 1) {
+                    const time = Date.now() * 0.001;
+
+                    // Massive pulsating aura
+                    const auraPulse = Math.sin(time * 2) * 0.5 + 0.5;
+                    ctx.shadowBlur = 50 + auraPulse * 30;
+                    ctx.shadowColor = '#00ffff';
+
+                    // Orbiting energy particles
+                    for (let i = 0; i < 12; i++) {
+                        const angle = (Math.PI * 2 / 12) * i + time;
+                        const radius = 120 + Math.sin(time * 3 + i) * 20;
+                        const px = baseX + Math.cos(angle) * radius;
+                        const py = baseY + Math.sin(angle) * radius;
+
+                        ctx.fillStyle = '#00ffff';
+                        ctx.shadowBlur = 20;
+                        ctx.beginPath();
+                        ctx.arc(px, py, 4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Energy waves expanding from center
+                    for (let i = 0; i < 3; i++) {
+                        const waveRadius = ((time * 100 + i * 50) % 200);
+                        const waveAlpha = 1 - (waveRadius / 200);
+
+                        ctx.strokeStyle = `rgba(0, 255, 255, ${waveAlpha * 0.5})`;
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.arc(baseX, baseY, waveRadius, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+
+                    // Electric arcs
+                    if (Math.random() < 0.1) {
+                        const arcAngle = Math.random() * Math.PI * 2;
+                        const arcDist = 100;
+                        const arcX = baseX + Math.cos(arcAngle) * arcDist;
+                        const arcY = baseY + Math.sin(arcAngle) * arcDist;
+
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.random() * 0.8 + 0.2})`;
+                        ctx.lineWidth = 2;
+                        ctx.shadowBlur = 15;
+                        ctx.shadowColor = '#ffffff';
+                        ctx.beginPath();
+                        ctx.moveTo(baseX, baseY);
+
+                        // Jagged lightning effect
+                        const segments = 5;
+                        for (let i = 1; i <= segments; i++) {
+                            const t = i / segments;
+                            const lx = baseX + (arcX - baseX) * t + (Math.random() - 0.5) * 20;
+                            const ly = baseY + (arcY - baseY) * t + (Math.random() - 0.5) * 20;
+                            ctx.lineTo(lx, ly);
+                        }
+                        ctx.stroke();
+                        ctx.shadowBlur = 0;
+                    }
+                }
+
+                // Glow effect
+                if (progress > 0.5) {
+                    ctx.shadowBlur = 30;
+                    ctx.shadowColor = '#00ffff';
+                }
+
+                // Head
+                if (progress > 0.1) {
+                    const gradient = ctx.createRadialGradient(baseX, baseY - 90, 0, baseX, baseY - 90, 25);
+                    gradient.addColorStop(0, '#88ccff');
+                    gradient.addColorStop(1, '#4488cc');
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(baseX, baseY - 90, 25 * scale, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Eyes
+                    if (progress > 0.3) {
+                        ctx.fillStyle = '#00ffff';
+                        ctx.shadowBlur = 15;
+                        ctx.shadowColor = '#00ffff';
+                        ctx.beginPath();
+                        ctx.arc(baseX - 10, baseY - 95, 4, 0, Math.PI * 2);
+                        ctx.arc(baseX + 10, baseY - 95, 4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                // Torso
+                if (progress > 0.2) {
+                    ctx.fillStyle = '#6699cc';
+                    ctx.fillRect(baseX - 30 * scale, baseY - 60, 60 * scale, 80 * scale);
+
+                    // Circuit details on torso
+                    if (progress > 0.4) {
+                        ctx.strokeStyle = '#88aadd';
+                        ctx.lineWidth = 1;
+                        for (let i = 0; i < 5; i++) {
+                            ctx.beginPath();
+                            ctx.moveTo(baseX - 25, baseY - 50 + i * 15);
+                            ctx.lineTo(baseX + 25, baseY - 50 + i * 15);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Arms
+                if (progress > 0.5) {
+                    ctx.fillStyle = '#6699cc';
+                    // Left arm
+                    ctx.fillRect(baseX - 55 * scale, baseY - 50, 20 * scale, 70 * scale);
+                    // Right arm
+                    ctx.fillRect(baseX + 35 * scale, baseY - 50, 20 * scale, 70 * scale);
+
+                    if (progress > 0.6) {
+                        // Joints
+                        ctx.fillStyle = '#88aacc';
+                        ctx.beginPath();
+                        ctx.arc(baseX - 45 * scale, baseY - 10, 8, 0, Math.PI * 2);
+                        ctx.arc(baseX + 45 * scale, baseY - 10, 8, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                // Legs
+                if (progress > 0.7) {
+                    ctx.fillStyle = '#6699cc';
+                    // Left leg
+                    ctx.fillRect(baseX - 25 * scale, baseY + 20, 20 * scale, 80 * scale);
+                    // Right leg
+                    ctx.fillRect(baseX + 5 * scale, baseY + 20, 20 * scale, 80 * scale);
+
+                    if (progress > 0.85) {
+                        // Knees
+                        ctx.fillStyle = '#88aacc';
+                        ctx.beginPath();
+                        ctx.arc(baseX - 15 * scale, baseY + 60, 8, 0, Math.PI * 2);
+                        ctx.arc(baseX + 15 * scale, baseY + 60, 8, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                // Completion aura
+                if (progress >= 0.95) {
+                    ctx.strokeStyle = '#00ffff';
+                    ctx.lineWidth = 4;
+                    ctx.strokeRect(baseX - 70, baseY - 120, 140, 230);
+
+                    ctx.fillStyle = '#00ffff';
+                    ctx.font = '20px monospace';
+                    ctx.fillText('GENERATION 100', baseX - 70, baseY - 130);
+                }
+
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        // Replicant
+        class Replicant {
+            constructor(x, y, size = 1) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.legs = 4;
+                this.legLength = 10 * this.size;
+                this.bodySize = 8 * this.size;
+                this.angle = 0;
+                this.speed = (2.5 - size * 0.4);
+                this.state = 'seeking';
+                this.target = null;
+                this.buildTimer = 0;
+                this.walkPhase = 0;
+            }
+
+            update() {
+                this.walkPhase += 0.15;
+
+                if (this.state === 'seeking') {
+                    if (!this.target || this.target.completed) {
+                        this.target = buildProjects.find(p => !p.completed);
+                    }
+
+                    if (this.target) {
+                        const dx = this.target.x - this.x;
+                        const dy = this.target.y - this.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 40) {
+                            this.state = 'building';
+                            this.buildTimer = 0;
+                        } else {
+                            this.angle = Math.atan2(dy, dx);
+                            this.x += Math.cos(this.angle) * this.speed;
+                            this.y += Math.sin(this.angle) * this.speed;
+                        }
+                    } else {
+                        this.angle += (Math.random() - 0.5) * 0.3;
+                        this.x += Math.cos(this.angle) * this.speed * 0.5;
+                        this.y += Math.sin(this.angle) * this.speed * 0.5;
+                    }
+                } else if (this.state === 'building') {
+                    this.buildTimer++;
+
+                    if (this.target && !this.target.completed) {
+                        // Constantly add to component (smoother building)
+                        if (this.buildTimer % 2 === 0) {
+                            this.target.addComponent();
+                        }
+
+                        if (this.target.completed) {
+                            this.state = 'seeking';
+                            this.target = null;
+                        }
+                    } else {
+                        this.state = 'seeking';
+                        this.target = null;
+                    }
+                }
+
+                this.x = Math.max(50, Math.min(this.x, canvas.width - 50));
+                this.y = Math.max(50, Math.min(this.y, canvas.height - 50));
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+
+                // Body
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.bodySize);
+                gradient.addColorStop(0, '#aaddff');
+                gradient.addColorStop(0.5, '#5599cc');
+                gradient.addColorStop(1, '#224466');
+
+                ctx.fillStyle = gradient;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#00aaff';
+                ctx.fillRect(-this.bodySize/2, -this.bodySize/2, this.bodySize, this.bodySize);
+
+                // Details
+                ctx.fillStyle = '#88bbdd';
+                const cubeSize = this.bodySize / 3;
+                for (let i = 0; i < 2; i++) {
+                    for (let j = 0; j < 2; j++) {
+                        ctx.fillRect(
+                            -this.bodySize/2 + i * cubeSize + cubeSize/4,
+                            -this.bodySize/2 + j * cubeSize + cubeSize/4,
+                            cubeSize/2,
+                            cubeSize/2
+                        );
+                    }
+                }
+
+                // Legs
+                ctx.strokeStyle = '#6699bb';
+                ctx.lineWidth = 2 * this.size;
+
+                for (let i = 0; i < this.legs; i++) {
+                    const legAngle = (Math.PI * 2 / this.legs) * i;
+                    const walkOffset = Math.sin(this.walkPhase + i) * 0.3;
+
+                    const knee1X = Math.cos(legAngle) * this.legLength * 0.6;
+                    const knee1Y = Math.sin(legAngle) * this.legLength * 0.6 + walkOffset * 5;
+
+                    const endX = Math.cos(legAngle) * this.legLength;
+                    const endY = Math.sin(legAngle) * this.legLength + walkOffset * 3;
+
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(knee1X, knee1Y);
+                    ctx.lineTo(endX, endY);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#88bbdd';
+                    ctx.fillRect(endX - 2, endY - 2, 4, 4);
+                }
+
+                ctx.shadowBlur = 0;
+                ctx.restore();
+
+                // Laser beam when building
+                if (this.state === 'building' && this.target && !this.target.completed) {
+                    const comp = this.target.components[this.target.currentComponent];
+                    if (comp) {
+                        // Pulsating laser beam
+                        const pulse = Math.sin(Date.now() * 0.01) * 0.3 + 0.7;
+
+                        // Outer glow
+                        ctx.strokeStyle = `rgba(0, 255, 255, ${0.2 * pulse})`;
+                        ctx.lineWidth = 6;
+                        ctx.beginPath();
+                        ctx.moveTo(this.x, this.y);
+                        ctx.lineTo(comp.x, comp.y);
+                        ctx.stroke();
+
+                        // Core beam
+                        ctx.strokeStyle = `rgba(0, 255, 255, ${0.8 * pulse})`;
+                        ctx.lineWidth = 2;
+                        ctx.shadowBlur = 15;
+                        ctx.shadowColor = '#00ffff';
+                        ctx.beginPath();
+                        ctx.moveTo(this.x, this.y);
+                        ctx.lineTo(comp.x, comp.y);
+                        ctx.stroke();
+                        ctx.shadowBlur = 0;
+
+                        // Impact point
+                        ctx.fillStyle = '#ffffff';
+                        ctx.shadowBlur = 10;
+                        ctx.shadowColor = '#00ffff';
+                        ctx.beginPath();
+                        ctx.arc(comp.x, comp.y, 3 * pulse, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+                }
+            }
+        }
+
+        function spawnNewProject() {
+            const genData = getCurrentGenData();
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            const x = centerX + (Math.random() - 0.5) * 400;
+            const y = centerY + (Math.random() - 0.5) * 300;
+
+            buildProjects.push(new PCBProject(x, y, genData));
+        }
+
+        function updateHUD() {
+            const genData = getCurrentGenData();
+
+            document.getElementById('generation').textContent = `GEN ${generation}`;
+            document.getElementById('project').textContent = genData.name;
+            document.getElementById('replicants').textContent = replicants.length;
+            document.getElementById('pcbs').textContent = totalPCBs;
+            document.getElementById('components').textContent = totalComponents;
+            document.getElementById('description').textContent = genData.desc;
+
+            const progress = (generation - genData.gen) / (GENERATIONS.find((g, i) => GENERATIONS[i + 1] && GENERATIONS[i + 1].gen > generation)?.gen - genData.gen || 5) * 100;
+            document.getElementById('progress').textContent = Math.min(Math.floor(progress), 100) + '%';
+        }
+
+        // Init
+        for (let i = 0; i < 3; i++) {
+            replicants.push(new Replicant(
+                canvas.width / 2 + (Math.random() - 0.5) * 100,
+                canvas.height / 2 + (Math.random() - 0.5) * 100,
+                1
+            ));
+        }
+
+        spawnNewProject();
+        addLog('=== TECHNOLOGICAL EVOLUTION INITIATED ===', 'new-gen');
+        addLog('Generation 1: Basic Logic Gates', 'normal');
+
+        function animate() {
+            ctx.fillStyle = '#0a0a0a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Grid
+            ctx.strokeStyle = 'rgba(0, 100, 150, 0.1)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = 0; i < canvas.height; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+
+            // Update particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].life <= 0) particles.splice(i, 1);
+            }
+
+            // Update nanobots
+            for (let i = nanobots.length - 1; i >= 0; i--) {
+                nanobots[i].update();
+                nanobots[i].draw();
+                if (nanobots[i].life <= 0) nanobots.splice(i, 1);
+            }
+
+            // Remove completed projects from scene
+            for (let i = buildProjects.length - 1; i >= 0; i--) {
+                if (buildProjects[i].shouldRemove) {
+                    buildProjects.splice(i, 1);
+                }
+            }
+
+            // Draw
+            buildProjects.forEach(p => p.draw());
+            replicants.forEach(r => { r.update(); r.draw(); });
+
+            // Auto-spawn new project if none active (but stop after Gen 100 is complete)
+            const activeProjects = buildProjects.filter(p => !p.completed);
+            const gen100Complete = buildProjects.some(p => p.genData.gen === 100 && p.completed);
+
+            if (activeProjects.length === 0 && generation <= 100 && !gen100Complete) {
+                spawnNewProject();
+            }
+
+            updateHUD();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
 </html>
