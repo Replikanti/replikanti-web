@@ -1666,7 +1666,8 @@
                         this.y += Math.sin(perpAngle) * this.speed;
                     }
 
-                    const celebrationMargin = 100;
+                    const isMobileCelebration = canvas.width <= 768;
+                    const celebrationMargin = isMobileCelebration ? 80 : 60;
                     this.x = Math.max(celebrationMargin, Math.min(this.x, canvas.width - celebrationMargin));
                     this.y = Math.max(celebrationMargin, Math.min(this.y, canvas.height - celebrationMargin));
                     return;
@@ -1712,8 +1713,9 @@
                     }
                 }
 
-                // Keep replicants well away from edges (especially on mobile)
-                const edgeMargin = 100;
+                // Keep replicants well away from edges (responsive margins)
+                const isMobile = canvas.width <= 768;
+                const edgeMargin = isMobile ? 80 : 60;
                 this.x = Math.max(edgeMargin, Math.min(this.x, canvas.width - edgeMargin));
                 this.y = Math.max(edgeMargin, Math.min(this.y, canvas.height - edgeMargin));
             }
@@ -1841,28 +1843,55 @@
         function spawnNewProject() {
             const genData = getCurrentGenData();
 
-            // Calculate safe spawning area with margins for UI elements
-            const margin = 250; // Safety margin from edges
-            const leftMargin = 450; // Extra margin for left info panel
-            const rightMargin = 250; // Extra margin for right archive panel
-            const topMargin = 150;
-            const bottomMargin = 150;
+            // Responsive margins based on viewport size
+            const isMobile = canvas.width <= 768;
+            const isSmallMobile = canvas.width <= 480;
+
+            let leftMargin, rightMargin, topMargin, bottomMargin;
+            let spawnRangeMultiplier;
+
+            if (isSmallMobile) {
+                // Small mobile (≤480px) - very compact UI
+                leftMargin = 130;  // Narrow info panel
+                rightMargin = 120; // Narrow archive
+                topMargin = 200;   // Archive height
+                bottomMargin = 140; // Log + footer
+                spawnRangeMultiplier = 0.3; // Small spawn area
+            } else if (isMobile) {
+                // Mobile (≤768px) - compact UI
+                leftMargin = 180;  // Info panel width
+                rightMargin = 160; // Archive width
+                topMargin = 220;   // Archive height
+                bottomMargin = 160; // Log + footer
+                spawnRangeMultiplier = 0.4; // Medium spawn area
+            } else {
+                // Desktop - full UI
+                leftMargin = 420;  // Wide info panel
+                rightMargin = 230; // Archive panel
+                topMargin = 150;   // Top clearance
+                bottomMargin = 200; // Bottom clearance
+                spawnRangeMultiplier = 0.6; // Large spawn area
+            }
 
             const minX = leftMargin;
             const maxX = canvas.width - rightMargin;
             const minY = topMargin;
             const maxY = canvas.height - bottomMargin;
 
-            // Ensure we have valid spawn area
-            const safeX = Math.max(minX, Math.min(maxX, canvas.width / 2));
-            const safeY = Math.max(minY, Math.min(maxY, canvas.height / 2));
+            // Calculate center of safe area
+            const centerX = (minX + maxX) / 2;
+            const centerY = (minY + maxY) / 2;
 
-            // Reduced spawn range to keep desks more centered
-            const spawnRangeX = Math.min(200, (maxX - minX) / 2);
-            const spawnRangeY = Math.min(150, (maxY - minY) / 2);
+            // Calculate spawn range based on available space
+            const availableWidth = maxX - minX;
+            const availableHeight = maxY - minY;
 
-            const x = safeX + (Math.random() - 0.5) * spawnRangeX;
-            const y = safeY + (Math.random() - 0.5) * spawnRangeY;
+            const spawnRangeX = availableWidth * spawnRangeMultiplier;
+            const spawnRangeY = availableHeight * spawnRangeMultiplier;
+
+            // Generate position within safe bounds
+            const x = centerX + (Math.random() - 0.5) * spawnRangeX;
+            const y = centerY + (Math.random() - 0.5) * spawnRangeY;
 
             buildProjects.push(new PCBProject(x, y, genData));
         }
