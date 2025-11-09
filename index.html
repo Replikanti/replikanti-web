@@ -525,6 +525,41 @@
             return GENERATIONS[0];
         }
 
+        // Progressive PCB requirements - early gens are faster
+        function getRequiredPCBsForGeneration(gen) {
+            if (gen <= 10) return 2;  // Early gens: only 2 PCBs
+            if (gen <= 30) return 5;  // Mid-early: 5 PCBs
+            if (gen <= 70) return 8;  // Mid-late: 8 PCBs
+            return 10;                // Late gens: 10 PCBs
+        }
+
+        // Progressive component build speeds - simpler components build faster
+        function getComponentBuildSpeed(componentType) {
+            switch(componentType) {
+                case 'resistor':
+                case 'led':
+                case 'transistor':
+                    return 0.1;      // 0.5 seconds (simple components)
+
+                case 'capacitor':
+                case 'ic_small':
+                    return 0.05;     // 1 second (medium complexity)
+
+                case 'ic_medium':
+                case 'ic_large':
+                    return 0.033;    // 1.5 seconds (complex ICs)
+
+                case 'crystal':
+                    return 0.04;     // 1.25 seconds (precision component)
+
+                case 'organic':
+                    return 0.025;    // 2 seconds (most complex)
+
+                default:
+                    return 0.05;     // Default: 1 second
+            }
+        }
+
         // Particle
         class Particle {
             constructor(x, y, color, type = 'spark') {
@@ -899,8 +934,8 @@
                 if (this.currentComponent < this.components.length) {
                     const comp = this.components[this.currentComponent];
 
-                    // Gradually build component (faster increment for better mobile performance)
-                    comp.buildProgress += 0.05;
+                    // Gradually build component - speed depends on component complexity
+                    comp.buildProgress += getComponentBuildSpeed(comp.type);
 
                     // Spawn nanobots during construction
                     if (comp.buildProgress < 1 && Math.random() < 0.3) {
@@ -942,8 +977,8 @@
                     addLog(`+ New GEN${generation} replicant spawned`, 'new-gen');
                 }
 
-                // Progress generation - need more PCBs to advance
-                const pcbsNeededForNextGen = 10; // Need 10 PCBs to advance to next generation
+                // Progress generation - need more PCBs to advance (progressive)
+                const pcbsNeededForNextGen = getRequiredPCBsForGeneration(generation);
                 const pcbsInCurrentGen = currentGenPCBs.length;
 
                 if (pcbsInCurrentGen >= pcbsNeededForNextGen) {
