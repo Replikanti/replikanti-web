@@ -271,12 +271,21 @@
     <script>
         async function loadReadme() {
             try {
-                // Fetch README from GitHub API
-                const response = await fetch('https://api.github.com/repos/Replikanti/.github/contents/README.md', {
+                // Try correct location first: profile/README.md (GitHub org standard)
+                let response = await fetch('https://api.github.com/repos/Replikanti/.github/contents/profile/README.md', {
                     headers: {
                         'Accept': 'application/vnd.github.v3.raw'
                     }
                 });
+
+                // Fallback to root README.md if profile doesn't exist
+                if (!response.ok) {
+                    response = await fetch('https://api.github.com/repos/Replikanti/.github/contents/README.md', {
+                        headers: {
+                            'Accept': 'application/vnd.github.v3.raw'
+                        }
+                    });
+                }
 
                 if (!response.ok) {
                     throw new Error('Failed to load README');
