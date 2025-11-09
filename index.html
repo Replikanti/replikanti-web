@@ -215,14 +215,52 @@
             color: #666;
         }
 
-        .footer a {
+        .footer-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .footer-brand-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        .footer-motto {
+            font-size: 9px;
+            color: #88ddff;
+            font-style: italic;
+        }
+
+        .footer-links {
+            margin-top: 5px;
+        }
+
+        .footer-links a {
             color: #00ffff;
             text-decoration: none;
             text-shadow: 0 0 5px #00ffff;
             transition: all 0.3s ease;
         }
 
-        .footer a:hover {
+        .footer-links a:hover {
             color: #00ff00;
             text-shadow: 0 0 10px #00ff00;
         }
@@ -367,6 +405,23 @@
                 bottom: 10px;
                 left: 10px;
                 font-size: 8px;
+            }
+
+            .footer-content {
+                gap: 8px;
+            }
+
+            .footer-logo {
+                width: 24px;
+                height: 24px;
+            }
+
+            .footer-brand-name {
+                font-size: 11px;
+            }
+
+            .footer-motto {
+                font-size: 7px;
             }
 
             .log {
@@ -596,7 +651,18 @@
     <div class="log" id="log"></div>
 
     <div class="footer">
-        <a href="/readme.html" aria-label="Contact information and project details">Contact & Info</a>
+        <div class="footer-content">
+            <img src="https://avatars.githubusercontent.com/u/214288395" alt="Replikanti Logo" class="footer-logo">
+            <div class="footer-brand">
+                <div class="footer-brand-name">REPLIKANTI</div>
+                <div class="footer-motto">Replĭco, ergo sum</div>
+            </div>
+        </div>
+        <div class="footer-links">
+            <a href="/readme.html" aria-label="Contact information and project details">Contact & Info</a>
+            •
+            <a href="/issues.html" aria-label="Submit project request or bug report">Submit Request</a>
+        </div>
     </div>
 
     <div class="contact-reveal" id="contactReveal">

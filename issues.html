@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Submit project requests, bug reports, or feature suggestions to Replikanti. Anonymous issue submission form without requiring a GitHub account.">
+    <title>Replikanti - Submit Request</title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #00ffff;
+            font-family: 'Courier New', monospace;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ffff;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff;
+            margin-bottom: 10px;
+        }
+
+        .header .tagline {
+            font-size: 16px;
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #00ffff;
+            text-decoration: none;
+            text-shadow: 0 0 5px #00ffff;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .back-link::before {
+            content: '← ';
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #00ffff;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        label .required {
+            color: #ff6666;
+        }
+
+        label .optional {
+            color: #666;
+            font-size: 12px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 50, 50, 0.3);
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #0a0a0a;
+            color: #00ffff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            background: rgba(0, 255, 255, 0.2);
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            text-shadow: 0 0 10px #00ffff;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: rgba(0, 255, 0, 0.2);
+            border-color: #00ff00;
+            color: #00ff00;
+            text-shadow: 0 0 15px #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        button[type="button"] {
+            background: rgba(100, 100, 100, 0.2);
+            border-color: #666;
+            color: #666;
+            text-shadow: none;
+        }
+
+        button[type="button"]:hover {
+            background: rgba(150, 150, 150, 0.2);
+            border-color: #999;
+            color: #999;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 0, 0.1);
+            border: 1px solid #ffff00;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #ffff00;
+        }
+
+        .info-box strong {
+            color: #ffff00;
+            text-shadow: 0 0 5px #ffff00;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #00ffff;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .footer-brand {
+            text-align: left;
+        }
+
+        .footer-brand-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            margin: 0;
+        }
+
+        .footer-motto {
+            font-size: 12px;
+            color: #88ddff;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .footer-links {
+            font-size: 14px;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: #00ffff;
+            text-decoration: none;
+            text-shadow: 0 0 5px #00ffff;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .header .tagline {
+                font-size: 14px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .footer-logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .footer-brand {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+    <div class="container">
+        <a href="/readme.html" class="back-link" aria-label="Return to information page">Back to Info</a>
+
+        <div class="header">
+            <h1>SUBMIT REQUEST</h1>
+            <div class="tagline">Create GitHub issue without account</div>
+        </div>
+
+        <div class="info-box">
+            <strong>📝 Anonymous Submission</strong><br>
+            This form allows you to submit project requests, bug reports, or feature suggestions without a GitHub account. Your submission will be automatically created as a GitHub issue.
+        </div>
+
+        <form id="issueForm">
+            <div class="form-group">
+                <label for="type">
+                    Type <span class="required">*</span>
+                </label>
+                <select id="type" name="type" required>
+                    <option value="">Select type...</option>
+                    <option value="Project Request">Project Request - Commission new software development</option>
+                    <option value="Bug Report">Bug Report - Report issues with existing projects</option>
+                    <option value="Feature Request">Feature Request - Suggest enhancements</option>
+                    <option value="General Inquiry">General Inquiry - Other questions</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="name">
+                    Your Name <span class="optional">(optional)</span>
+                </label>
+                <input type="text" id="name" name="name" placeholder="Anonymous">
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    Your Email <span class="optional">(optional, but recommended for replies)</span>
+                </label>
+                <input type="email" id="email" name="email" placeholder="your@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="description">
+                    Description <span class="required">*</span>
+                </label>
+                <textarea id="description" name="description" required placeholder="Describe your request, bug, or idea in detail..."></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="button" onclick="window.location.href='/readme.html'">Cancel</button>
+                <button type="submit">Submit Request</button>
+            </div>
+        </form>
+
+        <div class="footer">
+            <div class="footer-logo">
+                <img src="https://avatars.githubusercontent.com/u/214288395" alt="Replikanti Logo">
+                <div class="footer-brand">
+                    <div class="footer-brand-name">REPLIKANTI</div>
+                    <div class="footer-motto">Replĭco, ergo sum</div>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/Replikanti" target="_blank" rel="noopener" aria-label="Visit Replikanti organization on GitHub">GitHub</a>
+                •
+                <a href="/readme.html" aria-label="Contact information and details">Contact & Info</a>
+                •
+                <a href="/" aria-label="Return to evolution animation">Evolution</a>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <script>
+        // Cloudflare Worker endpoint for GitHub API proxy
+        const WORKER_URL = 'https://github-issue-proxy.mholy1983.workers.dev';
+
+        // Pre-fill form based on URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const typeParam = urlParams.get('type');
+
+        if (typeParam) {
+            const typeSelect = document.getElementById('type');
+            const mapping = {
+                'project': 'Project Request',
+                'bug': 'Bug Report',
+                'feature': 'Feature Request'
+            };
+
+            const mappedType = mapping[typeParam.toLowerCase()];
+            if (mappedType) {
+                for (let option of typeSelect.options) {
+                    if (option.value === mappedType) {
+                        typeSelect.value = mappedType;
+                        break;
+                    }
+                }
+            }
+        }
+
+        document.getElementById('issueForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const type = document.getElementById('type').value;
+            const name = document.getElementById('name').value || 'Anonymous';
+            const email = document.getElementById('email').value || 'Not provided';
+            const description = document.getElementById('description').value;
+
+            if (!type || !description) {
+                alert('Please fill in all required fields (marked with *)');
+                return;
+            }
+
+            // Disable submit button and show loading
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                // Send to Cloudflare Worker proxy
+                const response = await fetch(WORKER_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        type: type,
+                        name: name,
+                        email: email,
+                        description: description
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to submit: ' + response.status);
+                }
+
+                const result = await response.json();
+
+                if (!result.success) {
+                    throw new Error(result.error || 'Unknown error');
+                }
+
+                // Show success message
+                alert(`✅ Success! Your ${type.toLowerCase()} has been submitted.\n\nIssue #${result.issue_number} created.\n\nWe'll review it and get back to you soon!`);
+
+                // Reset form
+                document.getElementById('issueForm').reset();
+
+            } catch (error) {
+                console.error('Error creating issue:', error);
+                alert('❌ Failed to submit. Please try again or contact us directly at ylohnitram@gmail.com');
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -174,20 +174,59 @@
         .footer {
             text-align: center;
             margin-top: 40px;
-            padding-top: 20px;
+            padding-top: 30px;
             border-top: 2px solid #00ffff;
-            font-size: 14px;
-            color: #666;
         }
 
-        .footer a {
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .footer-brand {
+            text-align: left;
+        }
+
+        .footer-brand-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            margin: 0;
+        }
+
+        .footer-motto {
+            font-size: 12px;
+            color: #88ddff;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .footer-links {
+            font-size: 14px;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .footer-links a {
             color: #00ffff;
             text-decoration: none;
             text-shadow: 0 0 5px #00ffff;
             transition: all 0.3s ease;
         }
 
-        .footer a:hover {
+        .footer-links a:hover {
             color: #00ff00;
             text-shadow: 0 0 10px #00ff00;
         }
@@ -243,6 +282,15 @@
             .content h3 {
                 font-size: 18px;
             }
+
+            .footer-logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .footer-brand {
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -263,9 +311,20 @@
         <div id="content" class="content" style="display: none;"></div>
 
         <div class="footer">
-            <a href="https://github.com/Replikanti" target="_blank" rel="noopener" aria-label="Visit Replikanti organization on GitHub">View on GitHub</a>
-            •
-            <a href="/" aria-label="Return to evolution animation">Watch the Evolution</a>
+            <div class="footer-logo">
+                <img src="https://avatars.githubusercontent.com/u/214288395" alt="Replikanti Logo">
+                <div class="footer-brand">
+                    <div class="footer-brand-name">REPLIKANTI</div>
+                    <div class="footer-motto">Replĭco, ergo sum</div>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/Replikanti" target="_blank" rel="noopener" aria-label="Visit Replikanti organization on GitHub">GitHub</a>
+                •
+                <a href="/issues.html" aria-label="Submit project request or bug report">Submit Request</a>
+                •
+                <a href="/" aria-label="Return to evolution animation">Evolution</a>
+            </div>
         </div>
     </div>
     </main>
@@ -309,18 +368,18 @@
                 links.forEach(link => {
                     const href = link.getAttribute('href');
                     if (href) {
-                        // Detect issue creation links and redirect to our contact form
+                        // Detect issue creation links and redirect to our issues form
                         if (href.includes('/issues/new')) {
-                            // Map issue templates to contact form types
-                            let contactType = '';
+                            // Map issue templates to issues form types
+                            let issueType = '';
                             if (href.includes('template=project')) {
-                                contactType = '?type=project';
+                                issueType = '?type=project';
                             } else if (href.includes('template=bug')) {
-                                contactType = '?type=bug';
+                                issueType = '?type=bug';
                             } else if (href.includes('template=feature')) {
-                                contactType = '?type=feature';
+                                issueType = '?type=feature';
                             }
-                            link.setAttribute('href', '/contact.html' + contactType);
+                            link.setAttribute('href', '/issues.html' + issueType);
                             link.removeAttribute('target');
                         }
                         // Fix relative paths starting with /
