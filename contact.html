@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Replikanti - Contact Form</title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #00ffff;
+            font-family: 'Courier New', monospace;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ffff;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff;
+            margin-bottom: 10px;
+        }
+
+        .header .tagline {
+            font-size: 16px;
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #00ffff;
+            text-decoration: none;
+            text-shadow: 0 0 5px #00ffff;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .back-link::before {
+            content: '← ';
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #00ffff;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        label .required {
+            color: #ff6666;
+        }
+
+        label .optional {
+            color: #666;
+            font-size: 12px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 50, 50, 0.3);
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #0a0a0a;
+            color: #00ffff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            background: rgba(0, 255, 255, 0.2);
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            text-shadow: 0 0 10px #00ffff;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: rgba(0, 255, 0, 0.2);
+            border-color: #00ff00;
+            color: #00ff00;
+            text-shadow: 0 0 15px #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        button[type="button"] {
+            background: rgba(100, 100, 100, 0.2);
+            border-color: #666;
+            color: #666;
+            text-shadow: none;
+        }
+
+        button[type="button"]:hover {
+            background: rgba(150, 150, 150, 0.2);
+            border-color: #999;
+            color: #999;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 0, 0.1);
+            border: 1px solid #ffff00;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #ffff00;
+        }
+
+        .info-box strong {
+            color: #ffff00;
+            text-shadow: 0 0 5px #ffff00;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .header .tagline {
+                font-size: 14px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/readme.html" class="back-link">Back to Info</a>
+
+        <div class="header">
+            <h1>CONTACT FORM</h1>
+            <div class="tagline">Submit requests without GitHub account</div>
+        </div>
+
+        <div class="info-box">
+            <strong>📧 Anonymous Submission</strong><br>
+            This form allows you to submit project requests, bug reports, or feature suggestions without a GitHub account. Your submission will be sent via email.
+        </div>
+
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="type">
+                    Type <span class="required">*</span>
+                </label>
+                <select id="type" name="type" required>
+                    <option value="">Select type...</option>
+                    <option value="Project Request">Project Request - Commission new software development</option>
+                    <option value="Bug Report">Bug Report - Report issues with existing projects</option>
+                    <option value="Feature Request">Feature Request - Suggest enhancements</option>
+                    <option value="General Inquiry">General Inquiry - Other questions</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="name">
+                    Your Name <span class="optional">(optional)</span>
+                </label>
+                <input type="text" id="name" name="name" placeholder="Anonymous">
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    Your Email <span class="optional">(optional, but recommended for replies)</span>
+                </label>
+                <input type="email" id="email" name="email" placeholder="your@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="description">
+                    Description <span class="required">*</span>
+                </label>
+                <textarea id="description" name="description" required placeholder="Describe your request, bug, or idea in detail..."></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="button" onclick="window.location.href='/readme.html'">Cancel</button>
+                <button type="submit">Submit Request</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Pre-fill form based on URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const typeParam = urlParams.get('type');
+
+        if (typeParam) {
+            const typeSelect = document.getElementById('type');
+            const mapping = {
+                'project': 'Project Request',
+                'bug': 'Bug Report',
+                'feature': 'Feature Request'
+            };
+
+            const mappedType = mapping[typeParam.toLowerCase()];
+            if (mappedType) {
+                // Find and select the matching option
+                for (let option of typeSelect.options) {
+                    if (option.value === mappedType) {
+                        typeSelect.value = mappedType;
+                        break;
+                    }
+                }
+            }
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const type = document.getElementById('type').value;
+            const name = document.getElementById('name').value || 'Anonymous';
+            const email = document.getElementById('email').value || 'No reply email provided';
+            const description = document.getElementById('description').value;
+
+            if (!type || !description) {
+                alert('Please fill in all required fields (marked with *)');
+                return;
+            }
+
+            // Create email content
+            const subject = encodeURIComponent(`[Replikanti] ${type}`);
+            const body = encodeURIComponent(
+                `Type: ${type}\n` +
+                `Name: ${name}\n` +
+                `Email: ${email}\n\n` +
+                `Description:\n${description}\n\n` +
+                `---\n` +
+                `Submitted via replikanti.xyz contact form`
+            );
+
+            // Open mail client
+            const mailtoLink = `mailto:ylohnitram@gmail.com?subject=${subject}&body=${body}`;
+            window.location.href = mailtoLink;
+
+            // Show confirmation
+            setTimeout(() => {
+                alert('Your email client should have opened. If not, please send an email to ylohnitram@gmail.com with your request.');
+            }, 500);
+        });
+    </script>
+</body>
+</html>

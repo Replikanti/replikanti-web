@@ -300,6 +300,41 @@
                 document.getElementById('loading').style.display = 'none';
                 const contentDiv = document.getElementById('content');
                 contentDiv.innerHTML = html;
+
+                // Fix relative links - convert to absolute GitHub URLs
+                const links = contentDiv.querySelectorAll('a');
+                links.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href) {
+                        // Detect issue creation links and redirect to our contact form
+                        if (href.includes('/issues/new')) {
+                            // Map issue templates to contact form types
+                            let contactType = '';
+                            if (href.includes('template=project')) {
+                                contactType = '?type=project';
+                            } else if (href.includes('template=bug')) {
+                                contactType = '?type=bug';
+                            } else if (href.includes('template=feature')) {
+                                contactType = '?type=feature';
+                            }
+                            link.setAttribute('href', '/contact.html' + contactType);
+                            link.removeAttribute('target');
+                        }
+                        // Fix relative paths starting with /
+                        else if (href.startsWith('/')) {
+                            link.setAttribute('href', 'https://github.com/Replikanti/.github' + href);
+                            link.setAttribute('target', '_blank');
+                            link.setAttribute('rel', 'noopener');
+                        }
+                        // Fix relative paths without leading slash (like issues/new)
+                        else if (!href.startsWith('http://') && !href.startsWith('https://') && !href.startsWith('#') && !href.startsWith('mailto:')) {
+                            link.setAttribute('href', 'https://github.com/Replikanti/.github/' + href);
+                            link.setAttribute('target', '_blank');
+                            link.setAttribute('rel', 'noopener');
+                        }
+                    }
+                });
+
                 contentDiv.style.display = 'block';
 
             } catch (error) {
