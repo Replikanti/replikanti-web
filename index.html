@@ -147,6 +147,65 @@
             text-shadow: 0 0 5px #000;
         }
 
+        .contact-reveal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.95);
+            border: 3px solid #00ffff;
+            padding: 40px 60px;
+            border-radius: 10px;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+            z-index: 1000;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.5);
+        }
+
+        .contact-reveal.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .contact-reveal h2 {
+            color: #00ffff;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #00ffff;
+            letter-spacing: 3px;
+        }
+
+        .contact-item {
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .contact-item a {
+            color: #ffff00;
+            text-decoration: none;
+            text-shadow: 0 0 10px #ffff00;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            display: inline-block;
+            border: 2px solid transparent;
+            border-radius: 5px;
+        }
+
+        .contact-item a:hover {
+            color: #00ff00;
+            text-shadow: 0 0 20px #00ff00;
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .contact-label {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
         .log {
             position: absolute;
             bottom: 20px;
@@ -296,6 +355,31 @@
                 margin: 2px 0;
                 font-size: 8px;
             }
+
+            .contact-reveal {
+                padding: 20px 30px;
+                width: 90vw;
+                max-width: 400px;
+            }
+
+            .contact-reveal h2 {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+
+            .contact-item {
+                margin: 12px 0;
+                font-size: 12px;
+            }
+
+            .contact-item a {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .contact-label {
+                font-size: 10px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -362,6 +446,25 @@
 
             .log-entry {
                 font-size: 7px;
+            }
+
+            .contact-reveal {
+                padding: 15px 20px;
+            }
+
+            .contact-reveal h2 {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+
+            .contact-item {
+                margin: 10px 0;
+                font-size: 11px;
+            }
+
+            .contact-item a {
+                padding: 5px 10px;
+                font-size: 11px;
             }
         }
 
@@ -457,7 +560,24 @@
     </div>
     <div class="log" id="log"></div>
 
+    <div class="contact-reveal" id="contactReveal">
+        <h2>✨ EVOLUTION COMPLETE ✨</h2>
+        <div class="contact-item">
+            <div class="contact-label">GitHub</div>
+            <a id="githubLink" href="#" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="contact-item">
+            <div class="contact-label">Email</div>
+            <a id="emailLink" href="#"></a>
+        </div>
+    </div>
+
     <script>
+        // Obfuscated contact data - decrypted at runtime
+        const _d = (s) => atob(s).split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ (42 + i))).join('');
+        const _gh = 'TUJYRVtNHlJdXhtHU0dUUFFaUklX';
+        const _em = 'U0dDRUBGRENTXnRSW1ZRVRRYU1A=';
+
         const canvas = document.getElementById('canvas');
         const ctx = canvas.getContext('2d');
 
@@ -1111,9 +1231,47 @@
                 if (pcbsInCurrentGen >= pcbsNeededForNextGen) {
                     // Archive current generation as ONE entry (unless it's Gen 100)
                     const currentGenData = getCurrentGenData();
-                    if (generation < 100) {
+
+                    // Check if Gen 100 is complete BEFORE incrementing
+                    if (generation === 100) {
+                        archiveGeneration(generation, currentGenData, currentGenPCBs);
+                        addLog('🎉 GENERATION 100 COMPLETE - HUMAN CREATED 🎉', 'new-gen');
+
+                        // Show contact reveal after 2 seconds with replicant celebration
+                        setTimeout(() => {
+                            // Decrypt and set contact links
+                            const ghText = _d(_gh);
+                            const emText = _d(_em);
+                            document.getElementById('githubLink').href = 'https://' + ghText;
+                            document.getElementById('githubLink').textContent = ghText;
+                            document.getElementById('emailLink').href = 'mailto:' + emText;
+                            document.getElementById('emailLink').textContent = emText;
+
+                            const contactReveal = document.getElementById('contactReveal');
+                            contactReveal.classList.add('visible');
+                            addLog('📡 Contact information revealed', 'complete');
+
+                            // Make replicants celebrate by targeting contact box briefly
+                            replicants.forEach(r => {
+                                r.celebrating = true;
+                                r.celebrationTarget = {
+                                    x: canvas.width / 2,
+                                    y: canvas.height / 2
+                                };
+                            });
+
+                            // After 5 seconds, let replicants return to normal
+                            setTimeout(() => {
+                                replicants.forEach(r => {
+                                    r.celebrating = false;
+                                    r.celebrationTarget = null;
+                                });
+                            }, 5000);
+                        }, 2000);
+                    } else if (generation < 100) {
                         archiveGeneration(generation, currentGenData, currentGenPCBs);
                     }
+
                     currentGenPCBs.length = 0; // Clear array
 
                     // Move to NEXT generation (increment by 1)
@@ -1376,10 +1534,37 @@
                 this.target = null;
                 this.buildTimer = 0;
                 this.walkPhase = 0;
+                this.celebrating = false;
+                this.celebrationTarget = null;
             }
 
             update() {
                 this.walkPhase += 0.15;
+
+                // Celebration mode - orbit around contact box
+                if (this.celebrating && this.celebrationTarget) {
+                    const dx = this.celebrationTarget.x - this.x;
+                    const dy = this.celebrationTarget.y - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const targetDist = 200 + Math.random() * 100;
+
+                    if (dist > targetDist + 50 || dist < targetDist - 50) {
+                        // Move towards target orbit distance
+                        this.angle = Math.atan2(dy, dx);
+                        this.x += Math.cos(this.angle) * this.speed;
+                        this.y += Math.sin(this.angle) * this.speed;
+                    } else {
+                        // Orbit around target
+                        const orbitAngle = Math.atan2(dy, dx);
+                        const perpAngle = orbitAngle + Math.PI / 2;
+                        this.x += Math.cos(perpAngle) * this.speed;
+                        this.y += Math.sin(perpAngle) * this.speed;
+                    }
+
+                    this.x = Math.max(50, Math.min(this.x, canvas.width - 50));
+                    this.y = Math.max(50, Math.min(this.y, canvas.height - 50));
+                    return;
+                }
 
                 if (this.state === 'seeking') {
                     if (!this.target || this.target.completed) {
@@ -1480,6 +1665,31 @@
 
                 ctx.shadowBlur = 0;
                 ctx.restore();
+
+                // Celebration laser beam
+                if (this.celebrating && this.celebrationTarget) {
+                    const pulse = Math.sin(Date.now() * 0.01) * 0.3 + 0.7;
+
+                    // Colorful celebration beam
+                    const hue = (Date.now() * 0.1 + this.x + this.y) % 360;
+                    ctx.strokeStyle = `hsla(${hue}, 100%, 50%, ${0.3 * pulse})`;
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.celebrationTarget.x, this.celebrationTarget.y);
+                    ctx.stroke();
+
+                    // Core beam
+                    ctx.strokeStyle = `hsla(${hue}, 100%, 70%, ${0.6 * pulse})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = `hsl(${hue}, 100%, 50%)`;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.celebrationTarget.x, this.celebrationTarget.y);
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+                }
 
                 // Laser beam when building
                 if (this.state === 'building' && this.target && !this.target.completed) {
